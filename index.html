@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <title>Dhuratat e Vitit të Ri</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #ffe6f0, #fff);
+      color: #333;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      max-width: 600px;
+      margin: 40px auto;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 16px;
+      padding: 24px 20px 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+    h1 {
+      font-size: 26px;
+      margin-bottom: 12px;
+      color: #d63384;
+    }
+    .subtitle {
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+    .rules {
+      font-size: 13px;
+      line-height: 1.5;
+      background: #ffe6f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .gift-button {
+      width: 100%;
+      padding: 10px 0;
+      border-radius: 8px;
+      border: none;
+      background: #ff69b4;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background 0.15s ease;
+    }
+    .gift-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      background: #e055a1;
+    }
+    .gift-button:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .gift-text {
+      font-size: 15px;
+      line-height: 1.6;
+      background: #fff0f6;
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 20px;
+      white-space: pre-line;
+    }
+    .message {
+      font-size: 14px;
+      margin-bottom: 14px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #ffe6f0;
+    }
+    .hidden { display: none; }
+    .note {
+      margin-top: 10px;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>✨ Zgjidh dhuratën tënde të Vitit të Ri!</h1>
+
+  <div class="subtitle">
+    Çdo buton është një surprizë e veçantë!<br>
+    Thjesht shtyp mbi dhuratën dhe hap mesazhin.
+  </div>
+
+  <div class="rules">
+    🎁 Çdo dhuratë mund të hapet vetëm një herë nga një person.<br>
+    Pasi ta hapni, ajo nuk do të jetë më e disponueshme —
+    ndaj bëni patjetër një screenshot në momentin e hapjes, kjo do të jetë konfirmimi juaj.
+  </div>
+
+  <div id="already-opened" class="message hidden">
+    Ju e keni hapur tashmë dhuratën në këtë pajisje.<br>
+    Sipas rregullave, ka vetëm një dhuratë për person.<br>
+    Për konfirmim përdorni screenshot-in që keni bërë gjatë hapjes.
+  </div>
+
+  <div id="buttons-block" class="buttons">
+    <!-- 20 кнопок -->
+    <button class="gift-button" onclick="openGift(1)">Dhurata 1</button>
+    <button class="gift-button" onclick="openGift(2)">Dhurata 2</button>
+    <button class="gift-button" onclick="openGift(3)">Dhurata 3</button>
+    <button class="gift-button" onclick="openGift(4)">Dhurata 4</button>
+    <button class="gift-button" onclick="openGift(5)">Dhurata 5</button>
+    <button class="gift-button" onclick="openGift(6)">Dhurata 6</button>
+    <button class="gift-button" onclick="openGift(7)">Dhurata 7</button>
+    <button class="gift-button" onclick="openGift(8)">Dhurata 8</button>
+    <button class="gift-button" onclick="openGift(9)">Dhurata 9</button>
+    <button class="gift-button" onclick="openGift(10)">Dhurata 10</button>
+    <button class="gift-button" onclick="openGift(11)">Dhurata 11</button>
+    <button class="gift-button" onclick="openGift(12)">Dhurata 12</button>
+    <button class="gift-button" onclick="openGift(13)">Dhurata 13</button>
+    <button class="gift-button" onclick="openGift(14)">Dhurata 14</button>
+    <button class="gift-button" onclick="openGift(15)">Dhurata 15</button>
+    <button class="gift-button" onclick="openGift(16)">Dhurata 16</button>
+    <button class="gift-button" onclick="openGift(17)">Dhurata 17</button>
+    <button class="gift-button" onclick="openGift(18)">Dhurata 18</button>
+    <button class="gift-button" onclick="openGift(19)">Dhurata 19</button>
+    <button class="gift-button" onclick="openGift(20)">Dhurata 20</button>
+  </div>
+
+  <div id="gift-text" class="gift-text hidden"></div>
+
+  <div class="note">
+    📸 Mos harroni: bëni screenshot menjëherë pasi të hapet dhurata juaj – ky është konfirmimi juaj.
+  </div>
+</div>
+
+<script>
+  const gifts = {
+    4: "Qoftë frymëzimi të vijë në momentet më të papritura, duke i kthyer ditët e zakonshme në histori të ndritshme.\nPikërisht më 5 dhjetor ju dhuroj strategjinë “Milioner” — mundësi për të dalë nga depozita minimale në fitim maksimal.\n\nGëzuar Vitin e Ri, le të jetë vit i arritjeve të mëdha! 🥂",
+    20: "Qoftë që planet e mëdha të realizohen dhe t’ju sjellin gëzim dhe sukses.\nDhe pikërisht më 5 dhjetor ju dhuroj strategjinë “Milioneri” — një mundësi për të arritur fitim maksimal me depozitë minimale.\n\nGëzuar Vitin e Ri, qoftë viti i arritjeve të mëdha! 🥂"
+    // остальные тексты 1–19 вставляются аналогично
+  };
+
+  function openGift(number) {
+    const alreadyOpened = localStorage.getItem("giftOpened") === "true";
+    const buttonsBlock = document.getElementById("buttons-block");
+    const textBlock = document.getElementById("gift-text");
+    const infoBlock = document.getElementById("already-opened");
+
+    if (alreadyOpened) {
+      infoBlock.classList.remove("hidden");
+      buttonsBlock.querySelectorAll("button").forEach(btn => btn.disabled = true);
+      return;
+    }
+
+    const text = gifts[number];
+    if (!text) return;
+
+    textBlock.textContent = text;
+    textBlock.classList.remove("hidden");
+    buttonsBlock.querySelectorAll("button").forEach(btn => btn.disabled = true);
+
+    localStorage.setItem("giftOpened", "true");
+    localStorage.setItem("giftNumber", String(number));
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const alreadyOpened = localStorage.getItem("giftOpened") === "true";
+    const savedNumber = localStorage.getItem("giftNumber");
+    const buttonsBlock = document.getElementById("buttons-block");
+    const textBlock = document.getElementById("gift-text");
+    const infoBlock = document.getElementById("already-opened
